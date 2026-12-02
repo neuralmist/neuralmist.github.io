@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M A Abhinav Shankar (@neuralmist) — Quant & Data Science</title>
+  <meta name="description" content="Portfolio of Abhinav Shankar (@neuralmist), M.Sc. Data Science @ MAHE. Quantitative finance, statistical arbitrage backtesting, and financial analytics." />
+
+  <!-- Google Fonts: Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Three.js CDN for Scroll-Linked 3D Sculpture -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F5F0',
+            'paper-alt': '#EFECE4',
+            ink: '#111111',
+            stone: '#666560',
+            hairline: 'rgba(17,17,17,0.12)',
+            accent: '#1A4D3E',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Editorial Base Styling */
+    body {
+      background-color: #F6F5F0;
+      color: #111111;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fixed Transparent 3D WebGL Canvas Layer */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    #webgl-canvas.is-hidden {
+      opacity: 0;
+    }
+
+    /* Keep editorial content above the 3D layer */
+    main, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    ::selection {
+      background-color: #1A4D3E;
+      color: #F6F5F0;
+    }
+
+    /* Kinetic Infinite CSS Marquees */
+    @keyframes marquee-left {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marquee-right {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0%); }
+    }
+
+    .marquee-wrapper {
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .marquee-hero {
+      animation: marquee-left 32s linear infinite;
+    }
+
+    .marquee-tech {
+      animation: marquee-right 28s linear infinite;
+    }
+
+    .marquee-archive {
+      animation: marquee-left 36s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Scroll-Reveal Transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide-over Case Study Drawer */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateX(0%);
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .toast-banner.show {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Subtle editorial dot grid */
+    .dot-grid {
+      background-image: radial-gradient(#DFDDD6 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+
+  <!-- ==================== 3D SCROLL-LINKED WEBGL CANVAS ==================== -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== 1. STICKY MINIMAL NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-paper/80 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Left Wordmark & Location -->
+      <div class="flex items-center gap-4">
+        <a href="#top" class="font-mono text-base sm:text-lg font-medium tracking-tight text-ink hover:text-accent transition-colors">
+          neuralmist<span class="text-accent">.</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center font-mono text-[11px] text-stone border-l border-hairline pl-4">
+          Kochi / Manipal, IN
+        </span>
+      </div>
+
+      <!-- Center Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone">
+        <a href="#work" class="hover:text-ink transition-colors">Work</a>
+        <a href="#capabilities" class="hover:text-ink transition-colors">Focus</a>
+        <a href="#about" class="hover:text-ink transition-colors">Background</a>
+        <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right 3D Toggle, GitHub CTA & Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <button id="toggle3dBtn" type="button" onclick="toggle3D()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline bg-paper/90 text-ink text-xs font-mono hover:border-ink transition-colors" title="Toggle 3D scroll sculpture">
+          <span id="toggle3dDot" class="w-1.5 h-1.5 rounded-full bg-ink"></span>
+          <span id="toggle3dLabel">3D: ON</span>
+        </button>
+
+        <a href="https://github.com/neuralmist" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-ink bg-ink text-paper text-xs font-mono hover:bg-accent hover:border-accent transition-colors">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-hairline text-ink hover:bg-ink hover:text-paper transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-hairline bg-paper/95 backdrop-blur-md px-5 py-4 space-y-3 text-sm font-medium">
+      <a href="#work" class="block py-1.5 text-stone hover:text-ink">Work</a>
+      <a href="#capabilities" class="block py-1.5 text-stone hover:text-ink">Focus</a>
+      <a href="#about" class="block py-1.5 text-stone hover:text-ink">Background</a>
+      <a href="#contact" class="block py-1.5 text-stone hover:text-ink">Contact</a>
+      <a href="https://github.com/neuralmist" target="_blank" rel="noopener noreferrer" class="block py-1.5 font-mono text-xs text-accent">GitHub @neuralmist ↗</a>
+    </div>
+  </header>
+
+  <main id="top" class="pt-16">
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="pt-10 sm:pt-14 pb-16 sm:pb-24 border-b border-hairline">
+      <!-- Giant Repeating Kinetic Header -->
+      <div class="marquee-wrapper border-y border-hairline py-4 sm:py-6 bg-paper-alt/35 backdrop-blur-[2px]">
+        <div class="marquee-track marquee-hero items-center gap-8 pr-8">
+          <span class="font-serif text-6xl sm:text-8xl md:text-[7.5rem] leading-none tracking-tight text-ink whitespace-nowrap">M A Abhinav Shankar</span>
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-stone whitespace-nowrap">· Quantitative Research ·</span>
+          <span class="font-serif italic text-6xl sm:text-8xl md:text-[7.5rem] leading-none tracking-tight text-ink whitespace-nowrap">Data Science</span>
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-stone whitespace-nowrap">· @neuralmist ·</span>
+          <span class="font-serif text-6xl sm:text-8xl md:text-[7.5rem] leading-none tracking-tight text-ink whitespace-nowrap">M A Abhinav Shankar</span>
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-stone whitespace-nowrap">· Quantitative Research ·</span>
+          <span class="font-serif italic text-6xl sm:text-8xl md:text-[7.5rem] leading-none tracking-tight text-ink whitespace-nowrap">Data Science</span>
+          <span class="font-mono text-xs sm:text-sm uppercase tracking-widest text-stone whitespace-nowrap">· @neuralmist ·</span>
+        </div>
+      </div>
+
+      <!-- Hero Metadata & CTAs -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 reveal">
+          <p class="font-mono text-xs sm:text-sm tracking-tight text-[#555555]">
+            M.Sc. Data Science @ MAHE · Kochi, IN · Quantitative Finance &amp; Financial Analytics
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="#work" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors">
+              Selected Work <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Editorial Bio Statement -->
+        <div class="mt-10 sm:mt-14 max-w-5xl reveal" style="transition-delay: 80ms;">
+          <p class="font-serif text-3xl sm:text-5xl md:text-[3.5rem] leading-[1.14] tracking-tight text-ink">
+            Hi,I'm M A Abhinav Shankar ,<span class="italic text-accent"> a Master's student in Data Science  and quantitative researcher</span> building statistical arbitrage backtesting engines, time-series models, and interactive financial analytics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECH & TOOLS TICKER STRIP ==================== -->
+    <section aria-label="Tech and Tools" class="py-5 border-b border-hairline bg-paper-alt/50">
+      <div class="marquee-wrapper">
+        <div class="marquee-track marquee-tech items-center gap-4 pr-4" id="techMarqueeTrack">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SELECTED WORK (STRICTLY 2 CASE STUDIES) ==================== -->
+    <section id="work" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16 reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">01 / Selected Work</p>
+            <h2 class="font-serif text-4xl sm:text-6xl tracking-tight text-ink">Featured Case Studies</h2>
+          </div>
+          <p class="text-sm sm:text-base text-stone max-w-md">
+            Two focused, production-minded projects spanning Indian equity market microstructure, statistical arbitrage, and mutual fund performance benchmarking.
+          </p>
+        </div>
+
+        <!-- Bold 2-Column Editorial Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10">
+
+          <!-- PROJECT 01: NSE Quant & Statistical Arbitrage Engine -->
+          <article onclick="openProjectModal('nse-quant')" role="button" tabindex="0" class="group cursor-pointer bg-[#F6F5F0]/88 backdrop-blur-md border border-hairline rounded-2xl overflow-hidden flex flex-col hover:border-ink transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/5 reveal">
+            <!-- Bespoke SVG Data Art: Cointegration Spread & Expiry-Day Anomaly Curve -->
+            <div class="relative h-64 sm:h-80 bg-[#111111] p-6 sm:p-8 flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 460 240" class="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Editorial Grid -->
+                <path d="M24 46H436M24 98H436M24 150H436M24 202H436" stroke="#242422" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M90 24V216M180 24V216M270 24V216M360 24V216" stroke="#242422" stroke-width="1" stroke-dasharray="3 3" />
+
+                <!-- Mean-Reversion Z-Score Band -->
+                <path d="M24 168 C 90 154, 140 94, 210 116 C 280 138, 330 62, 436 52 L 436 94 C 330 104, 280 170, 210 148 C 140 126, 90 184, 24 196 Z" fill="#1A4D3E" fill-opacity="0.45" />
+
+                <!-- Cumulative Equity Curve -->
+                <path d="M24 182 C 90 166, 140 106, 210 128 C 280 150, 330 76, 436 64" stroke="#5EEAD4" stroke-width="2.2" />
+
+                <!-- Cointegration Spread Line -->
+                <path d="M24 128 C 95 144, 155 74, 230 118 C 305 162, 360 96, 436 108" stroke="#F7F6F2" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+
+                <!-- Expiry-Day Signal Markers -->
+                <line x1="180" y1="24" x2="180" y2="216" stroke="#5EEAD4" stroke-width="1" stroke-dasharray="2 3" opacity="0.5" />
+                <line x1="360" y1="24" x2="360" y2="216" stroke="#5EEAD4" stroke-width="1" stroke-dasharray="2 3" opacity="0.5" />
+
+                <circle cx="180" cy="116" r="4.5" fill="#5EEAD4" />
+                <circle cx="360" cy="80" r="4.5" fill="#5EEAD4" />
+
+                <!-- Minimalist OHLC Bars -->
+                <g stroke="#F7F6F2" stroke-width="1.3" opacity="0.8">
+                  <line x1="68" y1="146" x2="68" y2="188" /><rect x="64" y="156" width="8" height="20" fill="#1A4D3E" />
+                  <line x1="128" y1="98" x2="128" y2="146" /><rect x="124" y="108" width="8" height="22" fill="#5EEAD4" />
+                  <line x1="238" y1="110" x2="238" y2="160" /><rect x="234" y="122" width="8" height="20" fill="#1A4D3E" />
+                  <line x1="308" y1="74" x2="308" y2="122" /><rect x="304" y="84" width="8" height="22" fill="#5EEAD4" />
+                  <line x1="402" y1="50" x2="402" y2="96" /><rect x="398" y="60" width="8" height="20" fill="#5EEAD4" />
+                </g>
+
+                <text x="26" y="34" fill="#A8A7A0" font-family="JetBrains Mono" font-size="10">01 // NSE_STAT_ARB • EXPIRY_ANOMALY • Z=+2.18σ</text>
+              </svg>
+
+              <div class="absolute top-4 right-4 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-paper/10 backdrop-blur-sm border border-paper/20 text-paper font-mono text-[11px]">Quantitative Finance</span>
+                <span class="px-3 py-1 rounded-full bg-paper/10 backdrop-blur-sm border border-paper/20 text-paper font-mono text-[11px]">Backtesting</span>
+              </div>
+            </div>
+
+            <div class="p-7 sm:p-9 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-xs text-stone mb-2">PROJECT 01</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-accent transition-colors">
+                  NSE Quant &amp; Statistical Arbitrage Engine
+                </h3>
+                <p class="text-sm sm:text-base text-stone leading-relaxed mb-6">
+                  End-to-end quantitative trading and statistical arbitrage backtesting engine for the Indian stock market (NSE), modeling expiry-day anomalies, mean-reversion spreads, and ETF arbitrage.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-hairline">
+                <span class="font-mono text-xs text-stone">Python · Polars · Statsmodels · LightGBM · PyTorch · CVXPY</span>
+                <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ink group-hover:text-accent transition-colors">
+                  Inspect Case Study <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: Indian Mutual Funds Performance Analytics -->
+          <article onclick="openProjectModal('mutual-funds')" role="button" tabindex="0" class="group cursor-pointer bg-[#F6F5F0]/88 backdrop-blur-md border border-hairline rounded-2xl overflow-hidden flex flex-col hover:border-ink transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/5 reveal" style="transition-delay: 80ms;">
+            <!-- Bespoke SVG Data Art: Efficient Frontier & Rolling CAGR Comparison -->
+            <div class="relative h-64 sm:h-80 bg-paper-alt dot-grid p-6 sm:p-8 flex items-center justify-center overflow-hidden border-b border-hairline">
+              <svg viewBox="0 0 460 240" class="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left Panel: Efficient Frontier Scatter -->
+                <line x1="36" y1="192" x2="236" y2="192" stroke="#111111" stroke-width="1.2" />
+                <line x1="36" y1="54" x2="36" y2="192" stroke="#111111" stroke-width="1.2" />
+                <!-- Efficient Frontier Curve -->
+                <path d="M48 176 Q 108 100, 224 68" stroke="#1A4D3E" stroke-width="2" stroke-dasharray="4 3" />
+                <circle cx="74" cy="158" r="5" fill="#6E6D68" opacity="0.65" />
+                <circle cx="104" cy="126" r="7" fill="#1A4D3E" />
+                <circle cx="136" cy="138" r="4.5" fill="#111111" opacity="0.7" />
+                <circle cx="164" cy="96" r="6.5" fill="#1A4D3E" opacity="0.9" />
+                <circle cx="204" cy="82" r="5.5" fill="#111111" />
+                <text x="36" y="42" fill="#6E6D68" font-family="JetBrains Mono" font-size="9.5">RISK-RETURN FRONTIER</text>
+
+                <!-- Divider -->
+                <line x1="262" y1="42" x2="262" y2="200" stroke="#DFDDD6" stroke-width="1" />
+
+                <!-- Right Panel: Rolling CAGR Comparison Bars -->
+                <text x="282" y="42" fill="#6E6D68" font-family="JetBrains Mono" font-size="9.5">5Y ROLLING CAGR (%)</text>
+
+                <text x="282" y="82" fill="#111111" font-family="JetBrains Mono" font-size="9.5">FLEXI CAP</text>
+                <rect x="282" y="88" width="142" height="12" rx="2" fill="#1A4D3E" />
+
+                <text x="282" y="124" fill="#111111" font-family="JetBrains Mono" font-size="9.5">NIFTY 50 INDEX</text>
+                <rect x="282" y="130" width="118" height="12" rx="2" fill="#111111" />
+
+                <text x="282" y="166" fill="#111111" font-family="JetBrains Mono" font-size="9.5">CORPORATE DEBT</text>
+                <rect x="282" y="172" width="68" height="12" rx="2" fill="#6E6D68" opacity="0.7" />
+              </svg>
+
+              <div class="absolute top-4 right-4 flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-paper border border-hairline text-ink font-mono text-[11px]">Financial Analytics</span>
+                <span class="px-3 py-1 rounded-full bg-paper border border-hairline text-ink font-mono text-[11px]">Data Visualization</span>
+              </div>
+            </div>
+
+            <div class="p-7 sm:p-9 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="font-mono text-xs text-stone mb-2">PROJECT 02</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ink mb-3 group-hover:text-accent transition-colors">
+                  Indian Mutual Funds Performance Analytics
+                </h3>
+                <p class="text-sm sm:text-base text-stone leading-relaxed mb-6">
+                  Interactive Tableau Public &amp; GitHub dashboard analyzing Indian mutual fund performance, Sharpe/risk-adjusted returns, expense ratios, and category benchmarks across equity, debt, and passive funds.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-hairline">
+                <span class="font-mono text-xs text-stone">Tableau · Python · Pandas · NumPy · Excel</span>
+                <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ink group-hover:text-accent transition-colors">
+                  Inspect Case Study <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CAPABILITIES / FOCUS AREAS ==================== -->
+    <section id="capabilities" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16 reveal">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">02 / Capabilities</p>
+            <h2 class="font-serif text-4xl sm:text-6xl tracking-tight text-ink">Focus Areas</h2>
+          </div>
+          <p class="text-sm sm:text-base text-stone max-w-md">
+            Structured disciplines combining quantitative finance, statistical modeling, and executive visual analytics.
+          </p>
+        </div>
+
+        <!-- Permanently Expanded 12-Column Editorial Rows (No Accordion / Zero Overlap) -->
+        <div class="border-t border-hairline divide-y divide-hairline bg-[#F6F5F0]/75 backdrop-blur-[4px] rounded-2xl reveal">
+
+          <!-- Row 01 -->
+          <div class="py-8 sm:py-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start hover:bg-paper-alt/50 transition-colors">
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono text-xs text-accent shrink-0">01</span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+                Quantitative Research &amp; Backtesting
+              </h3>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="text-sm sm:text-base text-stone leading-relaxed">
+                Designing vectorized, transaction-cost-aware backtesting frameworks in Python and Polars to evaluate cointegrated pairs, ETF arbitrage spreads, and NSE expiry-day volatility patterns.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap gap-2 content-start">
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Statistical Arbitrage</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Expiry-Day Anomalies</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">ETF Arbitrage</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Portfolio Optimization</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">CVXPY</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Vectorized Backtesting</span>
+            </div>
+          </div>
+
+          <!-- Row 02 -->
+          <div class="py-8 sm:py-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start hover:bg-paper-alt/50 transition-colors">
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono text-xs text-accent shrink-0">02</span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+                Financial &amp; Portfolio Analytics
+              </h3>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="text-sm sm:text-base text-stone leading-relaxed">
+                Evaluating fund managers and asset classes using Sharpe, Sortino, drawdown profiles, rolling CAGR consistency, and comparative category benchmarks.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap gap-2 content-start">
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Mutual Fund Benchmarking</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Risk-Adjusted Metrics</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Factor Analysis</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Time-Series EDA</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Rolling Returns</span>
+            </div>
+          </div>
+
+          <!-- Row 03 -->
+          <div class="py-8 sm:py-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start hover:bg-paper-alt/50 transition-colors">
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono text-xs text-accent shrink-0">03</span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+                Machine Learning &amp; Modeling
+              </h3>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="text-sm sm:text-base text-stone leading-relaxed">
+                Combining classical econometrics with gradient-boosted trees and neural architectures, prioritizing walk-forward validation, regime stability, and interpretability.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap gap-2 content-start">
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">LightGBM</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">PyTorch</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Scikit-Learn</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Econometrics</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Statsmodels</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Walk-Forward Validation</span>
+            </div>
+          </div>
+
+          <!-- Row 04 -->
+          <div class="py-8 sm:py-10 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start hover:bg-paper-alt/50 transition-colors">
+            <div class="lg:col-span-4 flex items-baseline gap-4">
+              <span class="font-mono text-xs text-accent shrink-0">04</span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">
+                Data Visualization &amp; BI
+              </h3>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="text-sm sm:text-base text-stone leading-relaxed">
+                Distilling multi-dimensional financial datasets into crisp, interactive dashboards and publication-grade analytical narratives for decision-makers.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap gap-2 content-start">
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Tableau Public</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Power BI</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Matplotlib</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">Seaborn</span>
+              <span class="px-3 py-1 rounded-full bg-ink text-paper font-mono text-xs">SQL</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT & PROOF-OF-WORK STRIP ==================== -->
+    <section id="about" class="py-20 sm:py-24 border-b border-hairline bg-paper-alt/35">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+          <!-- Left: Education & Experience -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">03 / Background</p>
+              <h2 class="font-serif text-4xl sm:text-5xl tracking-tight text-ink">Education &amp; Experience</h2>
+            </div>
+
+            <div class="divide-y divide-hairline border-y border-hairline bg-[#F6F5F0]/80 backdrop-blur-sm px-4 rounded-xl">
+              <div class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-2xl text-ink">M.Sc. in Data Science</h3>
+                  <p class="text-sm text-stone">Manipal Academy of Higher Education (MAHE)</p>
+                </div>
+                <span class="font-mono text-xs text-accent">Aug 2025 – Present</span>
+              </div>
+
+              <div class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div>
+                  <h3 class="font-serif text-2xl text-ink">Bachelor of Computer Applications (BCA)</h3>
+                  <p class="text-sm text-stone">SCMS School of Technology and Management (MGU)</p>
+                </div>
+                <span class="font-mono text-xs text-stone">Completed May 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Proof of Work Card -->
+          <div class="lg:col-span-6 bg-[#F6F5F0]/88 backdrop-blur-md border border-hairline rounded-2xl p-7 sm:p-9">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <span class="font-mono text-xs uppercase tracking-widest text-accent">Proof of Work</span>
+              <span class="font-mono text-xs text-stone">github.com/neuralmist/daily-practice</span>
+            </div>
+            <h3 class="font-serif text-3xl text-ink mb-3">Daily Analytical &amp; Coding Discipline</h3>
+            <p class="text-sm sm:text-base text-stone leading-relaxed mb-6">
+              Consistent daily practice repository documenting Python, MySQL, R, and financial time-series exploratory data analysis—keeping core quantitative and data engineering fundamentals sharp.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-hairline">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-full border border-hairline font-mono text-[11px] text-stone">Python</span>
+                <span class="px-2.5 py-1 rounded-full border border-hairline font-mono text-[11px] text-stone">MySQL</span>
+                <span class="px-2.5 py-1 rounded-full border border-hairline font-mono text-[11px] text-stone">R</span>
+                <span class="px-2.5 py-1 rounded-full border border-hairline font-mono text-[11px] text-stone">Time-Series EDA</span>
+              </div>
+              <a href="https://github.com/neuralmist/daily-practice" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-ink hover:text-accent transition-colors">
+                View Repo ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Kinetic Visual Archive Ticker Strip -->
+      <div class="mt-16 border-y border-hairline py-4 bg-paper">
+        <div class="marquee-wrapper">
+          <div class="marquee-track marquee-archive items-center gap-8 pr-8" id="archiveMarqueeTrack">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. CONTACT & FOOTER ==================== -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+          <!-- Left Column: Conversion Block -->
+          <div class="lg:col-span-6 reveal">
+            <p class="font-mono text-xs uppercase tracking-widest text-accent mb-3">04 / Contact</p>
+            <h2 class="font-serif text-5xl sm:text-6xl leading-[1.06] tracking-tight text-ink mb-6">
+              Open for Quantitative Research &amp; <span class="italic text-accent">Data Science</span> Collaborations.
+            </h2>
+            <p class="text-base text-stone leading-relaxed mb-8 max-w-lg">
+              Currently open for Quantitative Research, Financial Analytics, and Data Science internships or full-time roles. Reach out directly or copy my email below.
+            </p>
+
+            <!-- One-Click Copy Email & Links -->
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy Email
+              </button>
+              <a href="https://github.com/neuralmist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors">
+                GitHub @neuralmist ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Static-Friendly Contact Form -->
+          <div class="lg:col-span-6 reveal" style="transition-delay: 80ms;">
+            <form id="contactForm" class="bg-[#F6F5F0]/88 backdrop-blur-md border border-hairline rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
+              <div>
+                <label for="name" class="block font-mono text-xs uppercase tracking-wider text-stone mb-2">Name</label>
+                <input id="name" name="name" type="text" required placeholder="Your name or team" class="w-full px-4 py-3 rounded-xl bg-paper-alt/50 border border-hairline text-ink placeholder-stone/50 focus:outline-none focus:border-accent transition-colors text-sm" />
+              </div>
+              <div>
+                <label for="email" class="block font-mono text-xs uppercase tracking-wider text-stone mb-2">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@organization.com" class="w-full px-4 py-3 rounded-xl bg-paper-alt/50 border border-hairline text-ink placeholder-stone/50 focus:outline-none focus:border-accent transition-colors text-sm" />
+              </div>
+              <div>
+                <label for="message" class="block font-mono text-xs uppercase tracking-wider text-stone mb-2">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role, research topic, or dataset..." class="w-full px-4 py-3 rounded-xl bg-paper-alt/50 border border-hairline text-ink placeholder-stone/50 focus:outline-none focus:border-accent transition-colors text-sm resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors">
+                Send Message →
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-hairline py-8 bg-paper">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone">
+      <p>🌐 2026 M A Abhinav Shankar (@neuralmist) · Hosted on GitHub Pages</p>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/neuralmist" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <!-- <a href="https://public.tableau.com/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Tableau Public</a> -->
+        <a href="https://www.linkedin.com/in/m-a-abhinav-shankar/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CASE STUDY DRAWER ==================== -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs flex justify-end" aria-hidden="true">
+    <div class="modal-panel w-full max-w-xl bg-paper h-full border-l border-hairline overflow-y-auto p-6 sm:p-10 flex flex-col justify-between shadow-2xl">
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-6 border-b border-hairline">
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+          <button onclick="closeProjectModal()" aria-label="Close drawer" class="p-2 rounded-full border border-hairline text-ink hover:bg-ink hover:text-paper transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="mt-8 space-y-7">
+          <div>
+            <h3 id="modalTitle" class="font-serif text-4xl sm:text-5xl text-ink leading-tight mb-4">Project Title</h3>
+            <p id="modalOverview" class="text-sm sm:text-base text-stone leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-ink mb-2.5">Methodology &amp; Architecture</h4>
+            <p id="modalArchitecture" class="text-sm text-stone leading-relaxed"></p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-ink mb-3">Key Highlights</h4>
+            <ul id="modalHighlights" class="space-y-2.5 text-sm text-stone list-disc pl-5"></ul>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest text-ink mb-3">Tech Stack</h4>
+            <div id="modalStack" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="pt-8 mt-8 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+        <a id="modalGithub" href="https://github.com/neuralmist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors">
+          View on GitHub ↗
+        </a>
+        <button onclick="closeProjectModal()" class="text-sm font-mono text-stone hover:text-ink transition-colors">
+          Close [ESC]
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="toast-banner fixed bottom-6 right-6 z-50 bg-ink text-paper px-5 py-3.5 rounded-full shadow-lg flex items-center gap-3 text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMessage">Copied to clipboard.</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. Tech & Tools Ticker Strip (2x duplication for seamless infinite loop)
+    const techItems = [
+      'STATISTICAL ARBITRAGE', 'NSE BACKTESTING', 'MUTUAL FUND ANALYTICS',
+      'PYTHON / POLARS', 'CVXPY', 'LIGHTGBM', 'PYTORCH', 'TABLEAU PUBLIC'
+    ];
+    const techTrack = document.getElementById('techMarqueeTrack');
+    if (techTrack) {
+      const renderTech = () => techItems.map(item => `
+        <span class="inline-flex items-center gap-4 font-mono text-xs sm:text-sm tracking-wider text-ink whitespace-nowrap">
+          <span>${item}</span>
+          <span class="text-accent">•</span>
+        </span>
+      `).join('');
+      techTrack.innerHTML = renderTech() + renderTech();
+    }
+
+    // 2. Bottom Visual Archive Ticker Strip
+    const archiveItems = [
+      'NEURALMIST/DAILY-PRACTICE',
+      'NSE EXPIRY-DAY ANOMALIES',
+      'ETF STATISTICAL ARBITRAGE',
+      'INDIAN MUTUAL FUNDS ANALYTICS',
+      'VECTORIZED BACKTESTING',
+      'FINANCIAL TIME-SERIES EDA'
+    ];
+    const archiveTrack = document.getElementById('archiveMarqueeTrack');
+    if (archiveTrack) {
+      const renderArchive = () => archiveItems.map(item => `
+        <span class="inline-flex items-center gap-8 font-serif italic text-xl sm:text-2xl text-stone whitespace-nowrap">
+          <span class="hover:text-ink transition-colors">${item}</span>
+          <span class="text-accent not-italic font-mono text-xs">/</span>
+        </span>
+      `).join('');
+      archiveTrack.innerHTML = renderArchive() + renderArchive();
+    }
+
+    // 3. Strictly 2 Case Studies Data for Slide-over Drawer
+    const projectsData = {
+      'nse-quant': {
+        tags: ['Quantitative Finance', 'Backtesting'],
+        title: 'NSE Quant & Statistical Arbitrage Engine',
+        overview: 'End-to-end quantitative trading and statistical arbitrage backtesting engine for the Indian stock market (NSE), modeling expiry-day anomalies, mean-reversion spreads, and ETF arbitrage.',
+        architecture: 'Built around a modular Polars data ingestion layer feeding statistical cointegration tests (Statsmodels), regime/signal learners (LightGBM & PyTorch), and a convex portfolio optimizer (CVXPY) with realistic transaction-cost and slippage modeling.',
+        highlights: [
+          'Vectorized backtesting pipeline engineered in Polars for fast intraday and daily NSE historical simulations.',
+          'Statistical arbitrage signal generation using rolling z-scores, cointegration spreads, and expiry-day volatility regimes.',
+          'Risk-constrained portfolio weight optimization via CVXPY with out-of-sample walk-forward evaluation.'
+        ],
+        stack: ['Python', 'Polars', 'Pandas', 'Statsmodels', 'LightGBM', 'PyTorch', 'CVXPY'],
+        github: 'https://github.com/neuralmist/daily-practice/tree/main/kaggle_ml_phase/02_nse_quant_trading'
+      },
+      'mutual-funds': {
+        tags: ['Financial Analytics', 'Data Visualization'],
+        title: 'Indian Mutual Funds Performance Analytics',
+        overview: 'Interactive Tableau Public & GitHub dashboard analyzing Indian mutual fund performance, Sharpe/risk-adjusted returns, expense ratios, and category benchmarks across equity, debt, and passive funds.',
+        architecture: 'Python (Pandas & NumPy) ETL pipeline computes rolling CAGR, Sharpe/Sortino ratios, volatility, and expense-ratio drag, exporting clean analytical tables into an interactive Tableau Public workbook.',
+        highlights: [
+          'Benchmarks equity, debt, and passive index funds on an interactive risk-return efficient frontier.',
+          'Quantifies the long-term compounding impact of expense ratios across direct vs. regular plans.',
+          'Provides category drill-downs and AMC-level consistency comparisons for investor decision-making.'
+        ],
+        stack: ['Tableau', 'Python', 'Pandas', 'NumPy', 'Excel'],
+        github: 'https://github.com/neuralmist/Indian-Mutual-Funds-Analysis'
+      }
+    };
+
+    const modal = document.getElementById('projectModal');
+
+    function openProjectModal(id) {
+      const data = projectsData[id];
+      if (!data || !modal) return;
+
+      document.getElementById('modalTags').innerHTML = data.tags
+        .map(tag => `<span class="px-3 py-1 rounded-full border border-hairline font-mono text-xs text-accent">${tag}</span>`)
+        .join('');
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalOverview').textContent = data.overview;
+      document.getElementById('modalArchitecture').textContent = data.architecture;
+      document.getElementById('modalGithub').href = data.github;
+
+      document.getElementById('modalHighlights').innerHTML = data.highlights
+        .map(item => `<li>${item}</li>`).join('');
+
+      document.getElementById('modalStack').innerHTML = data.stack
+        .map(tool => `<span class="px-3 py-1 rounded-full border border-hairline bg-paper-alt font-mono text-xs text-ink">${tool}</span>`)
+        .join('');
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // 4. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 5. Scroll-Reveal via IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 6. Toast Notification Helper
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    // 7. One-Click Copy Email
+    function copyEmail() {
+      const email = 'maabhinavshankar@gmail.com'; 
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${email} to clipboard`);
+      } catch (err) {
+        showToast('Email: ' + email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 8. Static-Friendly Contact Form
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      showToast(`Thanks, ${name || 'there'}! Your message has been received.`);
+      this.reset();
+    });
+
+    // ==================== 9. SCROLL-LINKED 3D WEBGL SCULPTURE (THREE.JS) ====================
+    let is3DEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let threeState = { initialized: false, animId: null };
+
+    function update3DToggleUI() {
+      const btnLabel = document.getElementById('toggle3dLabel');
+      const btnDot = document.getElementById('toggle3dDot');
+      const canvas = document.getElementById('webgl-canvas');
+      if (!btnLabel || !btnDot || !canvas) return;
+
+      if (is3DEnabled) {
+        btnLabel.textContent = '3D: ON';
+        btnDot.classList.remove('bg-stone/40');
+        btnDot.classList.add('bg-ink');
+        canvas.classList.remove('is-hidden');
+      } else {
+        btnLabel.textContent = '3D: OFF';
+        btnDot.classList.remove('bg-ink');
+        btnDot.classList.add('bg-stone/40');
+        canvas.classList.add('is-hidden');
+      }
+    }
+
+    function toggle3D() {
+      is3DEnabled = !is3DEnabled;
+      update3DToggleUI();
+      if (is3DEnabled && !threeState.initialized) {
+        initThreeSculpture();
+      }
+    }
+
+    function initThreeSculpture() {
+      if (typeof THREE === 'undefined' || threeState.initialized) return;
+      const canvas = document.getElementById('webgl-canvas');
+      if (!canvas) return;
+
+      try {
+        threeState.initialized = true;
+
+        // Scene & Camera
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 7.2);
+
+        // Transparent WebGL Renderer (capped DPR at 2 for crisp performance)
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        // Procedural Studio Environment Map (PMREMGenerator) for glossy luxury reflections
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        pmremGenerator.compileEquirectangularShader();
+
+        const studioScene = new THREE.Scene();
+        studioScene.background = new THREE.Color(0x181614);
+
+        const addStudioPanel = (color, w, h, pos, rot) => {
+          const panel = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, h),
+            new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+          );
+          panel.position.set(...pos);
+          panel.rotation.set(...rot);
+          studioScene.add(panel);
+        };
+
+        // Bright warm-white overhead & key softboxes
+        addStudioPanel(0xfffcf5, 14, 7, [0, 8, 2], [Math.PI / 2, 0, 0]);
+        addStudioPanel(0xfff6e5, 9, 9, [7, 3, 6], [0, -Math.PI / 3, 0]);
+        // Subtle champagne bounce panels
+        addStudioPanel(0xf3d48c, 10, 6, [-7, -2, 5], [0, Math.PI / 3, 0]);
+        addStudioPanel(0xe8c574, 8, 5, [0, -7, 3], [-Math.PI / 2.2, 0, 0]);
+        // Dark contrast strips for crisp metallic edge definition
+        addStudioPanel(0x111111, 12, 3, [0, 1, -8], [0, 0, 0]);
+        addStudioPanel(0x1f1c18, 4, 12, [-8, 2, -2], [0, Math.PI / 2, 0]);
+
+        const envRT = pmremGenerator.fromScene(studioScene, 0.04);
+        scene.environment = envRT.texture;
+        pmremGenerator.dispose();
+
+        // Complementary Studio Lights
+        const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x2a241c, 0.7);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff9ec, 1.8);
+        keyLight.position.set(5, 6, 6);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xf6d28b, 1.1);
+        rimLight.position.set(-5, -3, -4);
+        scene.add(rimLight);
+
+        // Smooth, Sculpted, Non-Pointy Puffy 5-Pointed Star Geometry
+        function createPuffyStarGeometry() {
+          const geo = new THREE.SphereGeometry(1.45, 160, 120);
+          const pos = geo.attributes.position;
+
+          for (let i = 0; i < pos.count; i++) {
+            let x = pos.getX(i);
+            let y = pos.getY(i);
+            let z = pos.getZ(i);
+
+            // Rotate phase by -PI/2 so the top star arm points cleanly upward
+            const theta = Math.atan2(y, x) - Math.PI / 2;
+            const starScale = 1.0 + 0.34 * Math.cos(5 * theta) + 0.05 * Math.cos(10 * theta);
+
+            x *= starScale;
+            y *= starScale;
+            z *= 0.54 * (0.85 + 0.15 * starScale);
+
+            pos.setXYZ(i, x, y, z);
+          }
+
+          pos.needsUpdate = true;
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        // Main Sculptural Group
+        const sculptureGroup = new THREE.Group();
+        scene.add(sculptureGroup);
+
+        // 1) Central Smooth Puffy Champagne-Gold Star
+        const coreGeo = createPuffyStarGeometry();
+        const coreMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe6c165,
+          metalness: 0.92,
+          roughness: 0.18,
+          clearcoat: 0.7,
+          clearcoatRoughness: 0.12,
+          envMapIntensity: 1.4,
+          flatShading: false,
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        sculptureGroup.add(coreMesh);
+
+        // 2) Two Ultra-Thin Delicate Brushed-Gold Metallic Orbital Rings
+        const ringMat = new THREE.MeshPhysicalMaterial({
+          color: 0xdcb455,
+          metalness: 0.92,
+          roughness: 0.22,
+          clearcoat: 0.5,
+          envMapIntensity: 1.3,
+          transparent: true,
+          opacity: 0.75,
+        });
+
+        const ringGroupA = new THREE.Group();
+        const ringMeshA = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.012, 16, 140), ringMat);
+        ringGroupA.add(ringMeshA);
+        ringGroupA.rotation.set(Math.PI * 0.34, Math.PI * 0.14, 0);
+        sculptureGroup.add(ringGroupA);
+
+        const ringGroupB = new THREE.Group();
+        const ringMeshB = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.012, 16, 140), ringMat);
+        ringGroupB.add(ringMeshB);
+        ringGroupB.rotation.set(-Math.PI * 0.28, -Math.PI * 0.22, 0.3);
+        sculptureGroup.add(ringGroupB);
+
+        // Scroll-Choreographed Keyframes (0% to 100%)
+        const keyframes = [
+          { p: 0.00, x: 2.1,  y: 0.10, z: 0.0,  scale: 1.05, rx: 0.25, ry: 0.4,  rz: 0.1,  ringScale: 1.00 }, // Hero
+          { p: 0.22, x: -2.0, y: -0.20, z: -0.4, scale: 0.94, rx: 0.95, ry: 2.1,  rz: 0.55, ringScale: 1.14 }, // Selected Work
+          { p: 0.54, x: 2.2,  y: 0.15, z: -0.2, scale: 0.98, rx: 0.45, ry: 4.3,  rz: 1.15, ringScale: 1.06 }, // Focus Areas
+          { p: 0.80, x: 1.1,  y: -0.10, z: 0.1,  scale: 0.92, rx: 0.30, ry: 5.4,  rz: 0.35, ringScale: 1.02 }, // Background & Contact
+          { p: 1.00, x: 1.1,  y: -0.10, z: 0.1,  scale: 0.92, rx: 0.35, ry: 6.1,  rz: 0.40, ringScale: 1.02 }, // Bottom settle
+        ];
+
+        function sampleKeyframes(progress) {
+          const clamped = Math.max(0, Math.min(1, progress));
+          for (let i = 0; i < keyframes.length - 1; i++) {
+            const a = keyframes[i];
+            const b = keyframes[i + 1];
+            if (clamped >= a.p && clamped <= b.p) {
+              const t = (clamped - a.p) / (b.p - a.p || 1);
+              // Smoothstep easing
+              const e = t * t * (3 - 2 * t);
+              return {
+                x: a.x + (b.x - a.x) * e,
+                y: a.y + (b.y - a.y) * e,
+                z: a.z + (b.z - a.z) * e,
+                scale: a.scale + (b.scale - a.scale) * e,
+                rx: a.rx + (b.rx - a.rx) * e,
+                ry: a.ry + (b.ry - a.ry) * e,
+                rz: a.rz + (b.rz - a.rz) * e,
+                ringScale: a.ringScale + (b.ringScale - a.ringScale) * e,
+              };
+            }
+          }
+          return keyframes[keyframes.length - 1];
+        }
+
+        // Mouse Parallax State
+        const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+        window.addEventListener('mousemove', (e) => {
+          mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        // Responsive Scaling for Mobile / Tablet
+        function getViewportMultiplier() {
+          if (window.innerWidth < 640) return { xMult: 0.38, scaleMult: 0.62 };
+          if (window.innerWidth < 1024) return { xMult: 0.65, scaleMult: 0.80 };
+          return { xMult: 1.0, scaleMult: 1.0 };
+        }
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Smooth Lerp State
+        const current = { x: 2.1, y: 0.1, z: 0, scale: 1.0, rx: 0.25, ry: 0.4, rz: 0.1, ringScale: 1.0 };
+        const clock = new THREE.Clock();
+
+        function animate() {
+          threeState.animId = requestAnimationFrame(animate);
+          if (!is3DEnabled) return;
+
+          const elapsed = clock.getElapsedTime();
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollProgress = window.scrollY / maxScroll;
+          const target = sampleKeyframes(scrollProgress);
+          const vp = getViewportMultiplier();
+
+          // Smooth interpolation (lerp)
+          const lerpFactor = 0.065;
+          current.x += (target.x * vp.xMult - current.x) * lerpFactor;
+          current.y += (target.y - current.y) * lerpFactor;
+          current.z += (target.z - current.z) * lerpFactor;
+          current.scale += (target.scale * vp.scaleMult - current.scale) * lerpFactor;
+          current.rx += (target.rx - current.rx) * lerpFactor;
+          current.ry += (target.ry - current.ry) * lerpFactor;
+          current.rz += (target.rz - current.rz) * lerpFactor;
+          current.ringScale += (target.ringScale - current.ringScale) * lerpFactor;
+
+          mouse.x += (mouse.targetX - mouse.x) * 0.05;
+          mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+          // Apply transforms with subtle ambient float & cursor parallax
+          sculptureGroup.position.set(
+            current.x + mouse.x * 0.22,
+            current.y + Math.sin(elapsed * 0.9) * 0.12 - mouse.y * 0.18,
+            current.z
+          );
+          sculptureGroup.scale.setScalar(current.scale);
+          sculptureGroup.rotation.set(
+            current.rx + mouse.y * 0.18,
+            current.ry + elapsed * 0.14 + mouse.x * 0.22,
+            current.rz
+          );
+
+          // Gently counter-rotate delicate orbital rings
+          ringGroupA.rotation.z = elapsed * 0.28;
+          ringGroupA.scale.setScalar(current.ringScale);
+
+          ringGroupB.rotation.z = -elapsed * 0.22;
+          ringGroupB.scale.setScalar(current.ringScale);
+
+          renderer.render(scene, camera);
+        }
+
+        // Start animation loop
+        animate();
+      } catch (err) {
+        console.error('3D WebGL initialization failed:', err);
+        is3DEnabled = false;
+        update3DToggleUI();
+      }
+    }
+
+    // Initialize 3D sculpture cleanly once the window finishes loading
+    window.addEventListener('load', () => {
+      update3DToggleUI();
+      if (is3DEnabled) {
+        initThreeSculpture();
+      }
+    });
+  </script>
+</body>
+</html>
