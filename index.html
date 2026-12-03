@@ -369,37 +369,14 @@
 
           <!-- PROJECT 02: Indian Mutual Funds Performance Analytics -->
           <article onclick="openProjectModal('mutual-funds')" role="button" tabindex="0" class="group cursor-pointer bg-[#F6F5F0]/88 backdrop-blur-md border border-hairline rounded-2xl overflow-hidden flex flex-col hover:border-ink transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-ink/5 reveal" style="transition-delay: 80ms;">
-            <!-- Bespoke SVG Data Art: Efficient Frontier & Rolling CAGR Comparison -->
+            <!-- Indian mutual funds dashboard preview -->
             <div class="relative h-64 sm:h-80 bg-paper-alt dot-grid p-6 sm:p-8 flex items-center justify-center overflow-hidden border-b border-hairline">
-              <svg viewBox="0 0 460 240" class="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Left Panel: Efficient Frontier Scatter -->
-                <line x1="36" y1="192" x2="236" y2="192" stroke="#111111" stroke-width="1.2" />
-                <line x1="36" y1="54" x2="36" y2="192" stroke="#111111" stroke-width="1.2" />
-                <!-- Efficient Frontier Curve -->
-                <path d="M48 176 Q 108 100, 224 68" stroke="#1A4D3E" stroke-width="2" stroke-dasharray="4 3" />
-                <circle cx="74" cy="158" r="5" fill="#6E6D68" opacity="0.65" />
-                <circle cx="104" cy="126" r="7" fill="#1A4D3E" />
-                <circle cx="136" cy="138" r="4.5" fill="#111111" opacity="0.7" />
-                <circle cx="164" cy="96" r="6.5" fill="#1A4D3E" opacity="0.9" />
-                <circle cx="204" cy="82" r="5.5" fill="#111111" />
-                <text x="36" y="42" fill="#6E6D68" font-family="JetBrains Mono" font-size="9.5">RISK-RETURN FRONTIER</text>
-
-                <!-- Divider -->
-                <line x1="262" y1="42" x2="262" y2="200" stroke="#DFDDD6" stroke-width="1" />
-
-                <!-- Right Panel: Rolling CAGR Comparison Bars -->
-                <text x="282" y="42" fill="#6E6D68" font-family="JetBrains Mono" font-size="9.5">5Y ROLLING CAGR (%)</text>
-
-                <text x="282" y="82" fill="#111111" font-family="JetBrains Mono" font-size="9.5">FLEXI CAP</text>
-                <rect x="282" y="88" width="142" height="12" rx="2" fill="#1A4D3E" />
-
-                <text x="282" y="124" fill="#111111" font-family="JetBrains Mono" font-size="9.5">NIFTY 50 INDEX</text>
-                <rect x="282" y="130" width="118" height="12" rx="2" fill="#111111" />
-
-                <text x="282" y="166" fill="#111111" font-family="JetBrains Mono" font-size="9.5">CORPORATE DEBT</text>
-                <rect x="282" y="172" width="68" height="12" rx="2" fill="#6E6D68" opacity="0.7" />
-              </svg>
-
+              <img
+                src="https://github.com/neuralmist/Indian-Mutual-Funds-Analysis/blob/main/Images/image_1.png?raw=true"
+                alt="Indian Mutual Funds Tableau dashboard"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
               <div class="absolute top-4 right-4 flex items-center gap-2">
                 <span class="px-3 py-1 rounded-full bg-paper border border-hairline text-ink font-mono text-[11px]">Financial Analytics</span>
                 <span class="px-3 py-1 rounded-full bg-paper border border-hairline text-ink font-mono text-[11px]">Data Visualization</span>
@@ -413,7 +390,7 @@
                   Indian Mutual Funds Performance Analytics
                 </h3>
                 <p class="text-sm sm:text-base text-stone leading-relaxed mb-6">
-                  Interactive Tableau Public &amp; GitHub dashboard analyzing Indian mutual fund performance, Sharpe/risk-adjusted returns, expense ratios, and category benchmarks across equity, debt, and passive funds.
+                  Interactive Tableau dashboard exploring Indian mutual fund performance, risk profiles, and market share. Five views cover the top 10 funds by AUM, AUM by category, risk versus 5-year returns with trend lines, AMC market share, and return distributions by category.
                 </p>
               </div>
 
@@ -630,12 +607,23 @@
                 Copy Email
               </button>
               <a href="https://github.com/neuralmist" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors">
-                GitHub @neuralmist ↗
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.06c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.08 5.51.4.35.76 1.02.76 2.06V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z" />
+                </svg>
+                GitHub @neuralmist
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://www.linkedin.com/in/m-a-abhinav-shankar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.7H4.96V9.14h2.97v9.56ZM6.45 7.83a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12.26 10.87h-2.97v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.43V9.14h2.85v1.31h.04c.4-.75 1.37-1.55 2.82-1.55 3.01 0 3.57 1.98 3.57 4.56v5.24Z" />
+                </svg>
+                LinkedIn
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
-          <!-- Right Column: Static-Friendly Contact Form -->
+          <!-- The message form is disabled until a backend is connected.
           <div class="lg:col-span-6 reveal" style="transition-delay: 80ms;">
             <form id="contactForm" class="bg-[#F6F5F0]/88 backdrop-blur-md border border-hairline rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
               <div>
@@ -654,7 +642,7 @@
                 Send Message →
               </button>
             </form>
-          </div>
+          </div> -->
 
         </div>
       </div>
@@ -785,12 +773,12 @@
       'mutual-funds': {
         tags: ['Financial Analytics', 'Data Visualization'],
         title: 'Indian Mutual Funds Performance Analytics',
-        overview: 'Interactive Tableau Public & GitHub dashboard analyzing Indian mutual fund performance, Sharpe/risk-adjusted returns, expense ratios, and category benchmarks across equity, debt, and passive funds.',
-        architecture: 'Python (Pandas & NumPy) ETL pipeline computes rolling CAGR, Sharpe/Sortino ratios, volatility, and expense-ratio drag, exporting clean analytical tables into an interactive Tableau Public workbook.',
+        overview: 'Interactive Tableau dashboard exploring Indian mutual fund performance, risk profiles, and market share. Five views cover the top 10 funds by AUM, AUM by category, risk versus 5-year returns with trend lines, AMC market share, and return distributions by category.',
+        architecture: 'An interactive Tableau capstone dashboard with a landing page linking five analytical views. The AUM-by-category pie chart acts as a global cross-filter for exploring fund size, risk and return, AMC share, and category return distributions.',
         highlights: [
-          'Benchmarks equity, debt, and passive index funds on an interactive risk-return efficient frontier.',
-          'Quantifies the long-term compounding impact of expense ratios across direct vs. regular plans.',
-          'Provides category drill-downs and AMC-level consistency comparisons for investor decision-making.'
+          'Ranks the top 10 funds by assets under management and compares AUM across Equity, Debt, and Hybrid categories.',
+          'Uses risk-versus-return scatter plots with statistical trend lines to examine 5-year returns by assigned risk level.',
+          'Shows AMC market share as packed bubbles and return medians, spreads, and outliers in category box plots.'
         ],
         stack: ['Tableau', 'Python', 'Pandas', 'NumPy', 'Excel'],
         github: 'https://github.com/neuralmist/Indian-Mutual-Funds-Analysis'
@@ -886,7 +874,7 @@
     }
 
     // 8. Static-Friendly Contact Form
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
       showToast(`Thanks, ${name || 'there'}! Your message has been received.`);
